@@ -1,0 +1,1 @@
+Keep access-code expiry classification in `src/lib/accessCodePolicy.ts` so the password list consistently identifies lifetime entries.

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Copy, KeyRound, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { isLifetimeExpiry } from '@/lib/accessCodePolicy';
 
 type Code = { id: string; code: string; label: string | null; created_at: string; expires_at: string };
 const CREDS = { username: 'Robeul', password: 'Robeul1' };
@@ -55,17 +56,18 @@ export function AccessCodesPanel() {
         <Input placeholder="Your own password (optional)" value={customCode} onChange={(e) => setCustomCode(e.target.value)} />
         <Button onClick={create} disabled={busy}><KeyRound className="h-4 w-4 mr-1" />Create</Button>
       </div>
-      <p className="text-[11px] text-muted-foreground">Each password works for 1 month.</p>
+      <p className="text-[11px] text-muted-foreground">Passwords work for 1 month unless marked lifetime.</p>
       <ul className="space-y-2">
         {codes.map((c) => {
           const expired = new Date(c.expires_at).getTime() <= now;
+          const lifetime = isLifetimeExpiry(c.expires_at);
           return (
             <li key={c.id} className="border rounded-md p-2 flex items-center gap-2">
               <div className="flex-1 min-w-0">
                 <p className="font-mono text-sm font-semibold">{c.code}</p>
                 <p className="text-xs text-muted-foreground truncate">{c.label || '—'}</p>
                 <p className={`text-[10px] ${expired ? 'text-destructive' : 'text-muted-foreground'}`}>
-                  {expired ? 'Expired' : 'Expires'} {fmt(c.expires_at)}
+                  {lifetime ? 'Lifetime access' : expired ? 'Expired' : 'Expires'} {!lifetime && fmt(c.expires_at)}
                 </p>
               </div>
               <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => { navigator.clipboard?.writeText(c.code); toast.success('Copied'); }}><Copy className="h-3.5 w-3.5" /></Button>
