@@ -22,6 +22,7 @@ export type Database = {
           id: string
           label: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -51,6 +52,7 @@ export type Database = {
           snapshot: Json | null
           total: number
         }
+        ComputedFields: never
         Insert: {
           action: string
           chemist_code?: string | null
