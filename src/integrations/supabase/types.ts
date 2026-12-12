@@ -20,6 +20,7 @@ export type Database = {
           created_at: string
           expires_at: string
           id: string
+          invoice_enabled: boolean
           label: string | null
         }
         ComputedFields: never
@@ -28,6 +29,7 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
+          invoice_enabled?: boolean
           label?: string | null
         }
         Update: {
@@ -35,6 +37,7 @@ export type Database = {
           created_at?: string
           expires_at?: string
           id?: string
+          invoice_enabled?: boolean
           label?: string | null
         }
         Relationships: []

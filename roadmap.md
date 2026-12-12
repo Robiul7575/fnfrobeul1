@@ -1,0 +1,3 @@
+- [ ] Add persistent per-MPO invoice permissions and History controls.
+- [ ] Block invoice preview, print, and download for disabled access passwords with a red notice.
+- [ ] Test the permission rule, verify the live preview, check build logs, and commit the changes.

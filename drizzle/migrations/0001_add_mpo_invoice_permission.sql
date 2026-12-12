@@ -1,0 +1,1 @@
+ALTER TABLE public.access_codes ADD COLUMN invoice_enabled boolean NOT NULL DEFAULT true;
